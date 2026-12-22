@@ -7,7 +7,7 @@ Her kartta yalnızca virüsün adı ve ne yaptığını anlatan tek cümlelik k�
 Bir karta tıklandığında o türün ne yaptığını gösteren canlı bir animasyon (canvas) açılır.
 Animasyonun altında o an olanı anlatan kısa metin ve **Başlat / Durdur** düğmeleri bulunur.
 
-## Bu bir simülasyondur
+## Bu Bilgilendirme Amaçlı Bir Simülasyondur.
 
 - Uygulama **hiçbir** zararlı kod içermez.
 - Hiçbir dosyaya, sisteme, ağa veya kayıt defterine dokunmaz.
