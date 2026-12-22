@@ -1,0 +1,67 @@
+name: Windows EXE Derle
+
+on:
+  push:
+    branches: [main]
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      surum:
+        description: "Release etiketi (ornek: v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Kaynak kodu al
+        uses: actions/checkout@v4
+
+      - name: Python 3.12 kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Bagimliliklari kur
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+
+      - name: EXE derle
+        run: >
+          pyinstaller --noconfirm --clean --onefile --windowed
+          --name VirusLab
+          --icon assets/icon.ico
+          --add-data "ui;ui"
+          --collect-all webview
+          app.py
+
+      - name: EXE'yi artifact olarak yukle
+        uses: actions/upload-artifact@v4
+        with:
+          name: VirusLab-windows-x64
+          path: dist/VirusLab.exe
+          if-no-files-found: error
+
+      - name: GitHub Release olustur
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || inputs.surum }}
+          name: Virüs Lab ${{ github.ref_type == 'tag' && github.ref_name || inputs.surum }}
+          body: |
+            ## Virüs Lab — Windows 64 bit
+
+            Muhammet Emir Erikci tarafından üretilen zararsız virüs simülasyonu ve eğitim programı.
+
+            - `VirusLab.exe` dosyasını indir ve çift tıkla.
+            - Kurulum gerekmez. Windows 10/11 (64 bit) üzerinde çalışır.
+            - WebView2 Runtime gerekir (Windows 11'de hazır gelir; Windows 10'da genellikle kuruludur).
+            - Bu program tamamen bir simülasyondur; hiçbir dosyaya, sisteme veya ağa dokunmaz.
+          files: dist/VirusLab.exe
+          generate_release_notes: false
