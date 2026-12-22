@@ -1,0 +1,48 @@
+/* ============================================================
+   Virüs Lab — sade menü düzenlemeleri (v1.1.0)
+   Kartlarda yalnızca ad + tek cümle; simülasyon ekranında
+   tek anlatım alanı. Renkler ve animasyonlar style.css'den gelir.
+   ============================================================ */
+
+.notice { margin: 18px 0 22px; padding: 10px 14px; }
+
+/* Kartlar: sade düzen */
+.card { padding: 20px 20px 18px; }
+.card-icon { margin-bottom: 14px; }
+.card-name { font-size: 19px; }
+.card-desc {
+  display: block;
+  margin: 8px 0 2px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #c3d2ec;
+}
+
+/* Simülasyon başlığındaki tek cümlelik açıklama */
+.sim-title-text p.sim-desc {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.35;
+  color: #c3d2ec;
+  white-space: normal;
+  overflow: visible;
+  max-width: 680px;
+}
+
+/* Anlatım: tek geniş alan */
+.narration {
+  height: 132px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.now-text { margin: 10px 0 8px; font-size: 17px; }
+
+@media (max-width: 820px) {
+  .narration { height: auto; }
+}
+@media (max-height: 760px) {
+  .narration { height: 120px; }
+  .now-text { font-size: 15.5px; margin: 8px 0 6px; }
+}
