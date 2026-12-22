@@ -29,6 +29,9 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+
+    // Windows arayüzü ile aynı HTML/CSS/JS dosyalarını APK'ya ekle.
+    sourceSets["main"].assets.srcDirs("src/main/assets", "../../ui")
 }
 
 dependencies {
