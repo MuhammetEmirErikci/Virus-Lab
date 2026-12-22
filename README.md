@@ -2,9 +2,10 @@
 
 **Muhammet Emir Erikci tarafından üretilen zararsız virüs simülasyonu ve eğitim programı.**
 
-Virüs Lab, 10 farklı zararlı yazılım türünü koyu neon temalı bir arayüzde kartlar halinde tanıtır.
-Bir karta tıklandığında o türün ne yaptığını anlatan canlı bir animasyon (canvas) açılır.
-Animasyonun altında adım adım anlatım metni ve **Başlat / Durdur** düğmeleri bulunur.
+Virüs Lab, 18 farklı zararlı yazılım türünü koyu neon temalı bir arayüzde kartlar halinde tanıtır.
+Her kartta yalnızca virüsün adı ve ne yaptığını anlatan tek cümlelik kısa bir açıklama bulunur.
+Bir karta tıklandığında o türün ne yaptığını gösteren canlı bir animasyon (canvas) açılır.
+Animasyonun altında o an olanı anlatan kısa metin ve **Başlat / Durdur** düğmeleri bulunur.
 
 ## Bu bir simülasyondur
 
@@ -14,26 +15,32 @@ Animasyonun altında adım adım anlatım metni ve **Başlat / Durdur** düğmel
 - Ekrandaki her şey görsel animasyondan ibarettir.
 - Uygulamanın içinde dış bağlantı yoktur ve tüm veriler programın içinde gömülüdür.
 
-## Virüs türleri
+## Virüs türleri (18)
 
-| # | Tür | Ne anlatır? |
-|---|-----|-------------|
-| 1 | Truva Atı | Zararsız görünen paketin içinden çıkan gizli kod |
-| 2 | Solucan | Ağda kendini kopyalayarak yayılan zararlı |
-| 3 | Fidye Yazılımı | Dosyaları kilitleyip fidye isteyen zararlı |
-| 4 | Casus Yazılım | Kamera, mikrofon ve kişisel verileri toplayan zararlı |
-| 5 | Reklam Yazılımı | Ekranı reklam pencereleriyle dolduran zararlı |
-| 6 | Kök Kiti | Çekirdeğe yerleşip kendini gizleyen zararlı |
-| 7 | Tuş Kaydedici | Yazılan tuşları gizli günlüğe kaydeden zararlı |
-| 8 | Botnet Ajanı | Uzaktan komutla toplu saldırıya katılan cihaz |
-| 9 | Dosya Bulaştırıcı | Program dosyalarına kendini ekleyen zararlı |
-| 10 | Yıkıcı / Yavaşlatıcı | Sistemi yavaşlatıp verileri bozan zararlı |
-
-Her kartta kısa bilgiler bulunur: **tür**, **ne yapar**, **nasıl bulaşır**, **nasıl korunulur**.
+| # | Tür | Ne yapar? (tek cümle) |
+|---|-----|------------------------|
+| 1 | Truva Atı | Bedava oyun gibi görünüp arka planda bilgileri saldırgana gönderir |
+| 2 | Solucan | Ağdaki bilgisayarlara kendini kopyalayıp tüm ağı yavaşlatır |
+| 3 | Fidye Yazılımı | Dosyaları şifreleyip açmak için fidye ister |
+| 4 | Casus Yazılım | Kamera ve kişisel verileri toplayıp saldırgana iletir |
+| 5 | Reklam Yazılımı | Her sayfada reklam açar, bilgisayarı yavaşlatır |
+| 6 | Kök Kiti | Sistemin derinine yerleşip güvenlik araçlarına görünmez olur |
+| 7 | Tuş Kaydedici | Yazılan her tuşu kaydedip şifreleri saldırgana gönderir |
+| 8 | Botnet Ajanı | Bilgisayarı gizlice bir ağa katıp toplu saldırılara sokar |
+| 9 | Dosya Bulaştırıcı | Program dosyalarına kendini ekleyip diğer dosyalara bulaşır |
+| 10 | Yıkıcı Yazılım | Gereksiz işlemler açıp dosyaları bozarak sistemi kullanılamaz yapar |
+| 11 | Form Hırsızı | Sahte ödeme sayfasından kart bilgilerini saldırgana gönderir |
+| 12 | Kripto Madenci | Bilgisayarın işlemcisini kullanıp saldırgana kripto para kazandırır |
+| 13 | Uzaktan Erişim Truvası | Yardım programı gibi görünüp saldırgana ekranı ve dosyaları izletir |
+| 14 | Yığın Taşması Solucanı | Aşırı uzun veriyle belleği taşırıp kendi kodunu çalıştırır |
+| 15 | USB Yayılmacı | Takılan her USB belleğe kendini yazarak virüsü taşır |
+| 16 | Mantık Bombası | Belirlenen tarih gelince bir anda çalışıp sisteme zarar verir |
+| 17 | Kimlik Avı Kiti | Sahte giriş sayfasıyla kullanıcının şifresini yakalar |
+| 18 | Gizli Reklam Yazılımı | Sayfalara gizli reklam katmanı ekleyip tıklamalardan kazanır |
 
 ## EXE'yi indirme
 
-En son sürüm: **GitHub deposunun Releases (Sürümler) bölümü** → `VirusLab.exe`.
+En son sürüm: **v1.1.0** — **GitHub deposunun Releases (Sürümler) bölümü** → `VirusLab.exe`.
 
 - Kurulum gerekmez; `VirusLab.exe` dosyasını çift tıklamak yeterlidir.
 - Windows 10 / 11 (64 bit) üzerinde çalışır.
@@ -68,11 +75,15 @@ Etiket push'unda (`v*`) veya **Actions → Windows EXE Derle → Run workflow** 
 app.py                        # pywebview penceresi (giriş noktası)
 ui/index.html                 # Arayüz iskeleti
 ui/style.css                  # Koyu neon tema stilleri
-ui/data.js                    # 10 virüs türü, bilgileri ve adım metinleri
+ui/data.js                    # 18 virüs türü, tek cümlelik açıklama ve adım metinleri
 ui/sims.js                    # Çizim yardımcıları, Truva Atı ve Solucan (tamamen görsel)
 ui/sims2.js                   # Fidye, Casus ve Reklam animasyonları
 ui/sims3.js                   # Kök Kiti, Tuş Kaydedici ve Botnet animasyonları
-ui/sims4.js                   # Dosya Bulaştırıcı, Yıkıcı ve animasyon kayıt tablosu
+ui/sims4.js                   # Dosya Bulaştırıcı ve Yıkıcı animasyonları
+ui/sims5.js                   # Form Hırsızı, Kripto Madenci, Uzaktan Erişim, Yığın Taşması
+ui/sims6.js                   # USB Yayılmacı
+ui/sims7.js                   # Mantık Bombası ve Kimlik Avı Kiti
+ui/sims8.js                   # Gizli Reklam Yazılımı ve simülasyon kayıtları
 ui/app.js                     # Kartlar, ekran geçişleri, zamanlama, Başlat/Durdur
 assets/icon.ico               # Uygulama simgesi
 requirements.txt              # Python bağımlılıkları
