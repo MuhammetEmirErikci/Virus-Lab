@@ -24,13 +24,19 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Android SDK kur
-        uses: android-actions/setup-android@v3
-
-      - name: Gerekli SDK bilesenlerini kur
+      - name: Android SDK hazirla
         run: |
-          yes | sdkmanager --licenses >/dev/null 2>&1 || true
-          sdkmanager "platforms;android-34" "build-tools;34.0.0" >/dev/null
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          SDKMANAGER="$(command -v sdkmanager || true)"
+          if [ -z "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -name sdkmanager -type f 2>/dev/null | sort -V | tail -n 1)"
+          fi
+          echo "SDKMANAGER=$SDKMANAGER" >> "$GITHUB_ENV"
+          echo "SDKMANAGER=$SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
+          "$SDKMANAGER" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Gradle kur
         uses: gradle/actions/setup-gradle@v4
@@ -49,7 +55,6 @@ jobs:
           if-no-files-found: error
 
       - name: Release'e ekle (android-v1.0.0)
-        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/android-v')
         uses: softprops/action-gh-release@v2
         with:
           tag_name: android-v1.0.0
