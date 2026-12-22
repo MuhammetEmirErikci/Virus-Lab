@@ -46,6 +46,17 @@ En son sürüm: **v1.1.0** — **GitHub deposunun Releases (Sürümler) bölüm�
 - Windows 10 / 11 (64 bit) üzerinde çalışır.
 - Microsoft Edge WebView2 Runtime gerekir (Windows 11'de hazır gelir, Windows 10'da genellikle kuruludur).
 
+## Android (APK)
+
+Android sürümü **android-v1.0.0** etiketiyle yayınlanır:
+[app-debug.apk](https://github.com/MuhammetEmirErikci/Virus-Lab/releases/download/android-v1.0.0/app-debug.apk)
+
+- APK dosyasını indir, telefonda "bilinmeyen uygulamalara izin ver" seçeneğini açıp kur.
+- Android 7.0 ve üzeri.
+- **Sadece simülasyon:** Uygulama gerçek zararlı kod içermez; hiçbir dosyaya, sisteme veya ağa dokunmaz. Ekrandaki efektler görsel animasyondur.
+- Koyu neon arayüz, 18 virüs kartı, tek cümlelik açıklama ve etki satırı; karta dokununca animasyon başlar, **Başlat / Durdur** düğmeleri vardır.
+- Kaynak: `android/` (Kotlin). Arayüz, Windows sürümüyle aynı `ui/` dosyalarından gelir.
+
 ## Kaynaktan çalıştırma
 
 ```bash
@@ -69,6 +80,9 @@ pyinstaller --noconfirm --clean --onefile --windowed --name VirusLab --icon asse
 `.github/workflows/build.yml` dosyası her `main` push'unda EXE'yi derler ve artifact olarak yükler.
 Etiket push'unda (`v*`) veya **Actions → Windows EXE Derle → Run workflow** ile EXE'yi GitHub Release'e ekler.
 
+`.github/workflows/build-apk.yml` dosyası `android/` değişince Android APK'yı derler, artifact olarak yükler
+ve `android-v1.0.0` Release'ine ekler. Bu Release en son sürüm olarak işaretlenmez; en son sürüm Windows v1.1.0 olarak kalır.
+
 ## Proje yapısı
 
 ```
@@ -87,5 +101,7 @@ ui/sims8.js                   # Gizli Reklam Yazılımı ve simülasyon kayıtla
 ui/app.js                     # Kartlar, ekran geçişleri, zamanlama, Başlat/Durdur
 assets/icon.ico               # Uygulama simgesi
 requirements.txt              # Python bağımlılıkları
+android/                      # Android (Kotlin) uygulaması; arayüz ui/ klasöründen gelir
 .github/workflows/build.yml   # Windows EXE derleme ve Release akışı
+.github/workflows/build-apk.yml # Android APK derleme ve Release akışı
 ```
