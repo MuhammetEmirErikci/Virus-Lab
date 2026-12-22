@@ -30,7 +30,7 @@
     backBtn: $("backBtn"),
     simIcon: $("simIcon"),
     simName: $("simName"),
-    simType: $("simType"),
+    simDesc: $("simDesc"),
     stage: $("stage"),
     canvas: $("canvas"),
     stateTag: $("stateTag"),
@@ -42,7 +42,6 @@
     timeLabel: $("timeLabel"),
     nowText: $("nowText"),
     dots: $("dots"),
-    stepList: $("stepList"),
   };
 
   const clamp01 = (v) => Math.max(0, Math.min(1, v));
@@ -67,18 +66,9 @@
       card.setAttribute("aria-label", v.name + " — simülasyonu aç");
       card.innerHTML = `
         <span class="card-glow" aria-hidden="true"></span>
-        <span class="card-top">
-          <span class="card-icon">${iconSvg(v)}</span>
-          <span class="card-index">${String(i + 1).padStart(2, "0")}</span>
-        </span>
+        <span class="card-icon">${iconSvg(v)}</span>
         <span class="card-name">${v.name}</span>
-        <span class="card-type">${v.type}</span>
-        <span class="card-info">
-          <span><span class="ci-label">Ne yapar?</span><span class="ci-text">${v.what}</span></span>
-          <span><span class="ci-label">Nasıl bulaşır?</span><span class="ci-text">${v.spread}</span></span>
-          <span><span class="ci-label">Nasıl korunulur?</span><span class="ci-text">${v.protect}</span></span>
-        </span>
-        <span class="card-cta"><span>Simülasyonu başlat</span><span class="arrow" aria-hidden="true">→</span></span>
+        <span class="card-desc">${v.desc}</span>
       `;
       card.addEventListener("click", () => openSim(v.id));
       el.cards.appendChild(card);
@@ -126,10 +116,6 @@
     el.nowText.textContent = v.steps[idx];
     el.nowText.classList.add("swap");
 
-    Array.from(el.stepList.children).forEach((li, i) => {
-      li.classList.toggle("done", i < idx);
-      li.classList.toggle("active", i === idx);
-    });
     Array.from(el.dots.children).forEach((d, i) => {
       d.classList.toggle("done", i < idx);
       d.classList.toggle("active", i === idx);
@@ -203,11 +189,8 @@
     el.sim.style.setProperty("--accent", v.accent);
     el.simIcon.innerHTML = iconSvg(v);
     el.simName.textContent = v.name;
-    el.simType.textContent = v.type;
+    el.simDesc.textContent = v.desc;
 
-    el.stepList.innerHTML = v.steps
-      .map((s, i) => `<li data-i="${i}"><span class="num">${i + 1}</span><span class="txt">${s}</span></li>`)
-      .join("");
     el.dots.innerHTML = v.steps.map((_, i) => `<span class="dot" data-i="${i}"></span>`).join("");
 
     el.home.hidden = true;
