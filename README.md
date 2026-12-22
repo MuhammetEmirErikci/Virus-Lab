@@ -69,7 +69,10 @@ app.py                        # pywebview penceresi (giriş noktası)
 ui/index.html                 # Arayüz iskeleti
 ui/style.css                  # Koyu neon tema stilleri
 ui/data.js                    # 10 virüs türü, bilgileri ve adım metinleri
-ui/sims.js                    # 10 canvas animasyonu (tamamen görsel)
+ui/sims.js                    # Çizim yardımcıları, Truva Atı ve Solucan (tamamen görsel)
+ui/sims2.js                   # Fidye, Casus ve Reklam animasyonları
+ui/sims3.js                   # Kök Kiti, Tuş Kaydedici ve Botnet animasyonları
+ui/sims4.js                   # Dosya Bulaştırıcı, Yıkıcı ve animasyon kayıt tablosu
 ui/app.js                     # Kartlar, ekran geçişleri, zamanlama, Başlat/Durdur
 assets/icon.ico               # Uygulama simgesi
 requirements.txt              # Python bağımlılıkları
