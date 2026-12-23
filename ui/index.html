@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Virüs Lab — Zararsız Virüs Simülasyonu</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="intro.css">
 <link rel="stylesheet" href="sade.css">
 </head>
 <body>
@@ -20,8 +21,77 @@
 
 <main id="app">
 
+  <!-- ================= AÇILIŞ EKRANI: ANİMASYONLU VİRÜS ================= -->
+  <section id="introView" class="view intro-view" aria-label="Açılış ekranı">
+    <div class="intro-stage">
+      <div class="intro-glow" aria-hidden="true"></div>
+      <span class="intro-orbit o1" aria-hidden="true"></span>
+      <span class="intro-orbit o2" aria-hidden="true"></span>
+      <span class="intro-orbit o3" aria-hidden="true"></span>
+      <div class="intro-virus-wrap" aria-hidden="true">
+        <svg class="intro-virus" viewBox="0 0 240 240" width="220" height="220">
+          <defs>
+            <linearGradient id="lgVirus" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#22e6ff"/>
+              <stop offset="0.5" stop-color="#5b8cff"/>
+              <stop offset="1" stop-color="#a66bff"/>
+            </linearGradient>
+            <radialGradient id="rgBody" cx="50%" cy="45%" r="62%">
+              <stop offset="0" stop-color="#1b2d60"/>
+              <stop offset="0.6" stop-color="#0c1634"/>
+              <stop offset="1" stop-color="#070c1c"/>
+            </radialGradient>
+            <radialGradient id="rgCore" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#ff8ae6"/>
+              <stop offset="0.5" stop-color="#ff4fd8"/>
+              <stop offset="1" stop-color="#a66bff"/>
+            </radialGradient>
+          </defs>
+          <g class="virus-aura">
+            <circle cx="120" cy="120" r="106" fill="none" stroke="rgba(34,230,255,.28)" stroke-width="1" stroke-dasharray="3 11"/>
+            <circle cx="120" cy="120" r="96" fill="none" stroke="rgba(166,107,255,.22)" stroke-width="1" stroke-dasharray="18 14"/>
+          </g>
+          <g class="virus-spikes">
+            <g transform="rotate(0 120 120)"><line x1="120" y1="58" x2="120" y2="30" stroke="url(#lgVirus)" stroke-width="4" stroke-linecap="round"/><circle cx="120" cy="26" r="5" fill="#22e6ff"/></g>
+            <g transform="rotate(30 120 120)"><line x1="120" y1="58" x2="120" y2="30" stroke="url(#lgVirus)" stroke-width="4" stroke-linecap="round"/><circle cx="120" cy="26" r="5" fill="#5b8cff"/></g>
+            <g transform="rotate(60 120 120)"><line x1="120" y1="58" x2="120" y2="30" stroke="url(#lgVirus)" stroke-width="4" stroke-linecap="round"/><circle cx="120" cy="26" r="5" fill="#8f7bff"/></g>
+            <g transform="rotate(90 120 120)"><line x1="120" y1="58" x2="120" y2="30" stroke="url(#lgVirus)" stroke-width="4" stroke-linecap="round"/><circle cx="120" cy="26" r="5" fill="#a66bff"/></g>
+            <g transform="rotate(120 120 120)"><line x1="120" y1="58" x2="120" y2="30" stroke="url(#lgVirus)" stroke-width="4" stroke-linecap="round"/><circle cx="120" cy="26" r="5" fill="#c26bff"/></g>
+            <g transform="rotate(150 120 120)"><line x1="120" y1="58" x2="120" y2="30" stroke="url(#lgVirus)" stroke-width="4" stroke-linecap="round"/><circle cx="120" cy="26" r="5" fill="#ff4fd8"/></g>
+            <g transform="rotate(180 120 120)"><line x1="120" y1="58" x2="120" y2="30" stroke="url(#lgVirus)" stroke-width="4" stroke-linecap="round"/><circle cx="120" cy="26" r="5" fill="#22e6ff"/></g>
+            <g transform="rotate(210 120 120)"><line x1="120" y1="58" x2="120" y2="30" stroke="url(#lgVirus)" stroke-width="4" stroke-linecap="round"/><circle cx="120" cy="26" r="5" fill="#5b8cff"/></g>
+            <g transform="rotate(240 120 120)"><line x1="120" y1="58" x2="120" y2="30" stroke="url(#lgVirus)" stroke-width="4" stroke-linecap="round"/><circle cx="120" cy="26" r="5" fill="#8f7bff"/></g>
+            <g transform="rotate(270 120 120)"><line x1="120" y1="58" x2="120" y2="30" stroke="url(#lgVirus)" stroke-width="4" stroke-linecap="round"/><circle cx="120" cy="26" r="5" fill="#a66bff"/></g>
+            <g transform="rotate(300 120 120)"><line x1="120" y1="58" x2="120" y2="30" stroke="url(#lgVirus)" stroke-width="4" stroke-linecap="round"/><circle cx="120" cy="26" r="5" fill="#c26bff"/></g>
+            <g transform="rotate(330 120 120)"><line x1="120" y1="58" x2="120" y2="30" stroke="url(#lgVirus)" stroke-width="4" stroke-linecap="round"/><circle cx="120" cy="26" r="5" fill="#ff4fd8"/></g>
+          </g>
+          <g class="virus-ring">
+            <circle cx="120" cy="120" r="70" fill="none" stroke="rgba(34,230,255,.45)" stroke-width="1.5" stroke-dasharray="10 8"/>
+          </g>
+          <circle class="virus-body" cx="120" cy="120" r="62" fill="url(#rgBody)" stroke="url(#lgVirus)" stroke-width="2.6"/>
+          <g class="virus-nodes">
+            <circle cx="88" cy="94" r="5.5" fill="#22e6ff"/>
+            <circle cx="152" cy="90" r="4.5" fill="#a66bff"/>
+            <circle cx="160" cy="140" r="5" fill="#5b8cff"/>
+            <circle cx="96" cy="152" r="4.5" fill="#ff4fd8"/>
+            <circle cx="136" cy="166" r="3.5" fill="#22e6ff"/>
+            <circle cx="78" cy="124" r="3.5" fill="#a66bff"/>
+          </g>
+          <circle class="virus-core" cx="120" cy="120" r="20" fill="url(#rgCore)"/>
+          <circle cx="113" cy="112" r="6" fill="rgba(255,255,255,.28)"/>
+        </svg>
+      </div>
+    </div>
+    <h1 class="intro-title">Virüs<span>Lab</span></h1>
+    <p class="intro-sub">Muhammet Emir Erikci tarafından üretilen zararsız virüs simülasyonu</p>
+    <div class="intro-actions">
+      <button id="enterBtn" class="btn primary intro-enter" type="button"><span aria-hidden="true">▶</span> Giriş</button>
+      <p class="intro-note">Sadece görsel simülasyon. Hiçbir dosyaya, sisteme veya ağa dokunmaz.</p>
+    </div>
+  </section>
+
   <!-- ================= ANA EKRAN: VİRÜS KARTLARI ================= -->
-  <section id="homeView" class="view home-view">
+  <section id="homeView" class="view home-view" hidden>
     <header class="topbar">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">

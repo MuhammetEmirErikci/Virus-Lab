@@ -24,6 +24,8 @@
   let ctx = null;
 
   const el = {
+    intro: $("introView"),
+    enterBtn: $("enterBtn"),
     home: $("homeView"),
     sim: $("simView"),
     cards: $("cards"),
@@ -73,10 +75,36 @@
       card.addEventListener("click", () => openSim(v.id));
       el.cards.appendChild(card);
     });
-    // Kartların sırayla belirmesi için iki kare bekle
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => el.cards.classList.add("show"));
-    });
+  }
+
+  /* ------------------------------------------------------------
+     Açılış ekranı: Giriş düğmesine basınca kartlar açılır
+     ------------------------------------------------------------ */
+  let introOpen = true;
+
+  function enterApp() {
+    if (!introOpen) return;
+    introOpen = false;
+    const done = () => {
+      el.intro.hidden = true;
+      el.intro.classList.remove("out");
+      el.home.hidden = false;
+      el.home.classList.remove("view-in");
+      void el.home.offsetWidth;
+      el.home.classList.add("view-in");
+      // Kartların sırayla belirmesi için iki kare bekle
+      el.cards.classList.remove("show");
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => el.cards.classList.add("show"));
+      });
+      window.scrollTo(0, 0);
+    };
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      done();
+      return;
+    }
+    el.intro.classList.add("out");
+    setTimeout(done, 420);
   }
 
   /* ------------------------------------------------------------
@@ -284,8 +312,14 @@
   el.startBtn.addEventListener("click", start);
   el.stopBtn.addEventListener("click", stop);
   el.backBtn.addEventListener("click", goHome);
+  el.enterBtn.addEventListener("click", enterApp);
 
   window.addEventListener("keydown", (e) => {
+    if (introOpen && (e.key === "Enter" || e.key === " " || e.key === "Spacebar")) {
+      e.preventDefault();
+      enterApp();
+      return;
+    }
     if (e.key === "Escape" && state.activeId) goHome();
   });
 
@@ -313,6 +347,7 @@
   // Test / hata ayıklama için küçük erişim noktası (arayüzde görünmez)
   window.VL = {
     state,
+    enter: enterApp,
     open: openSim,
     home: goHome,
     jump(t) {

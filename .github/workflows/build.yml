@@ -8,9 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       surum:
-        description: "Release etiketi (ornek: v1.1.0)"
+        description: "Release etiketi (ornek: v1.2.0)"
         required: true
-        default: "v1.1.0"
+        default: "v1.2.0"
 
 permissions:
   contents: write
@@ -60,6 +60,7 @@ jobs:
             Muhammet Emir Erikci tarafından üretilen zararsız virüs simülasyonu ve eğitim programı.
 
             - `VirusLab.exe` dosyasını indir ve çift tıkla.
+            - Uygulama animasyonlu açılış ekranıyla başlar; **Giriş** düğmesine basınca 18 virüsün listesi açılır.
             - Kurulum gerekmez. Windows 10/11 (64 bit) üzerinde çalışır.
             - WebView2 Runtime gerekir (Windows 11'de hazır gelir; Windows 10'da genellikle kuruludur).
             - Bu program tamamen bir simülasyondur; hiçbir dosyaya, sisteme veya ağa dokunmaz.

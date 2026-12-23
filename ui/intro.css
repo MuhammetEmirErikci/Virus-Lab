@@ -1,0 +1,260 @@
+/* ============================================================
+   Virüs Lab — açılış ekranı stilleri (animasyonlu neon virüs)
+   Renkler ve değişkenler style.css'den gelir.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Açılış ekranı: animasyonlu virüs + Giriş düğmesi
+   ------------------------------------------------------------ */
+.intro-view {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 28px 20px;
+  text-align: center;
+  overflow-y: auto;
+}
+.intro-view.out {
+  animation: introOut 0.42s ease forwards;
+  pointer-events: none;
+}
+@keyframes introOut {
+  to { opacity: 0; transform: scale(1.04); filter: blur(6px); }
+}
+
+.intro-stage {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  max-width: 74vw;
+  max-height: 74vw;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.intro-glow {
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(34, 230, 255, 0.28), transparent 58%),
+    radial-gradient(circle at 68% 72%, rgba(166, 107, 255, 0.34), transparent 55%),
+    radial-gradient(circle at 30% 74%, rgba(255, 79, 216, 0.2), transparent 52%);
+  filter: blur(26px);
+  opacity: 0;
+  animation: glowIn 1.5s ease forwards, glowPulse 4s ease-in-out 1.5s infinite;
+}
+@keyframes glowIn {
+  from { opacity: 0; transform: scale(0.55); }
+  to { opacity: 0.95; transform: scale(1); }
+}
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+.intro-orbit {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.intro-orbit::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+}
+.intro-orbit.o1 {
+  inset: 12px;
+  border: 1px dashed rgba(34, 230, 255, 0.24);
+  animation: spin 16s linear infinite;
+}
+.intro-orbit.o1::before { background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+.intro-orbit.o2 {
+  inset: -6px;
+  border: 1px dashed rgba(166, 107, 255, 0.22);
+  animation: spinRev 24s linear infinite;
+}
+.intro-orbit.o2::before { background: var(--purple); box-shadow: 0 0 14px var(--purple); }
+.intro-orbit.o3 {
+  inset: 38px;
+  border: 1px solid rgba(255, 79, 216, 0.16);
+  animation: spin 11s linear infinite;
+}
+.intro-orbit.o3::before { background: var(--pink); box-shadow: 0 0 12px var(--pink); }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes spinRev { to { transform: rotate(-360deg); } }
+
+.intro-virus-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  animation: virusFloat 6s ease-in-out infinite;
+}
+@keyframes virusFloat {
+  0%, 100% { transform: translateY(-6px); }
+  50% { transform: translateY(8px); }
+}
+
+.intro-virus {
+  width: 82%;
+  height: 82%;
+  overflow: visible;
+  opacity: 0;
+  animation: virusIn 1.6s cubic-bezier(0.2, 0.75, 0.2, 1) forwards;
+}
+@keyframes virusIn {
+  0% { opacity: 0; transform: scale(0.55) rotate(-14deg); filter: blur(12px) drop-shadow(0 0 0 rgba(34, 230, 255, 0)); }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); filter: blur(0) drop-shadow(0 0 22px rgba(34, 230, 255, 0.35)); }
+}
+
+.virus-spikes {
+  transform-box: view-box;
+  transform-origin: 120px 120px;
+  animation: spin 26s linear infinite;
+}
+.virus-ring {
+  transform-box: view-box;
+  transform-origin: 120px 120px;
+  animation: spinRev 18s linear infinite;
+}
+.virus-aura {
+  transform-box: view-box;
+  transform-origin: 120px 120px;
+  animation: spin 46s linear infinite;
+}
+.virus-body {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: bodyPulse 3.2s ease-in-out infinite;
+}
+@keyframes bodyPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+.virus-core {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: corePulse 1.9s ease-in-out infinite;
+}
+@keyframes corePulse {
+  0%, 100% { transform: scale(0.9); opacity: 0.85; }
+  50% { transform: scale(1.14); opacity: 1; }
+}
+.virus-nodes circle {
+  animation: nodeBlink 2.4s ease-in-out infinite;
+}
+.virus-nodes circle:nth-child(2) { animation-delay: 0.35s; }
+.virus-nodes circle:nth-child(3) { animation-delay: 0.7s; }
+.virus-nodes circle:nth-child(4) { animation-delay: 1.05s; }
+.virus-nodes circle:nth-child(5) { animation-delay: 1.4s; }
+.virus-nodes circle:nth-child(6) { animation-delay: 1.75s; }
+@keyframes nodeBlink {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+.intro-title {
+  margin: 10px 0 0;
+  font-size: 44px;
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  color: #f4f9ff;
+  opacity: 0;
+  animation: riseIn 0.8s cubic-bezier(0.2, 0.75, 0.2, 1) 0.35s forwards;
+}
+.intro-title span {
+  background: linear-gradient(100deg, var(--cyan), var(--blue) 45%, var(--purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.intro-sub {
+  margin: 8px 0 0;
+  max-width: 440px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--dim);
+  opacity: 0;
+  animation: riseIn 0.8s cubic-bezier(0.2, 0.75, 0.2, 1) 0.55s forwards;
+}
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(12px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+.intro-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+}
+.intro-enter {
+  min-width: 190px;
+  padding: 13px 34px;
+  font-size: 16px;
+  border-radius: 14px;
+  opacity: 0;
+  pointer-events: none;
+  animation: enterIn 0.7s cubic-bezier(0.2, 0.75, 0.2, 1) 1.65s forwards, enterGlow 2.8s ease-in-out 2.4s infinite;
+}
+@keyframes enterIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.94); pointer-events: none; }
+  to { opacity: 1; transform: none; pointer-events: auto; }
+}
+@keyframes enterGlow {
+  0%, 100% { box-shadow: 0 6px 22px rgba(34, 230, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+  50% { box-shadow: 0 8px 34px rgba(166, 107, 255, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+}
+.intro-note {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--dim-2);
+  opacity: 0;
+  animation: riseIn 0.8s ease 2s forwards;
+}
+
+@media (max-width: 480px) {
+  .intro-stage { width: 220px; height: 220px; }
+  .intro-title { font-size: 36px; }
+  .intro-sub { font-size: 12px; }
+  .intro-actions { margin-top: 20px; }
+}
+@media (max-height: 640px) {
+  .intro-view { justify-content: flex-start; padding-top: 20px; }
+  .intro-stage { width: 190px; height: 190px; }
+  .intro-title { font-size: 34px; }
+  .intro-actions { margin-top: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-glow, .intro-orbit, .intro-virus-wrap, .intro-virus,
+  .virus-spikes, .virus-ring, .virus-aura, .virus-body, .virus-core,
+  .virus-nodes circle, .intro-title, .intro-sub, .intro-note {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .intro-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+  .intro-view.out { animation-duration: 0.01s; }
+}

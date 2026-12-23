@@ -2,6 +2,7 @@
 
 **Muhammet Emir Erikci tarafından üretilen zararsız virüs simülasyonu ve eğitim programı.**
 
+Uygulama açılınca önce animasyonlu bir neon virüs ve **Giriş** düğmesi görünür; düğmeye basınca 18 virüsün listesi açılır.
 Virüs Lab, 18 farklı zararlı yazılım türünü koyu neon temalı bir arayüzde kartlar halinde tanıtır.
 Her kartta yalnızca virüsün adı ve ne yaptığını anlatan tek cümlelik kısa bir açıklama bulunur.
 Bir karta tıklandığında o türün ne yaptığını gösteren canlı bir animasyon (canvas) açılır.
@@ -40,7 +41,7 @@ Animasyonun altında o an olanı anlatan kısa metin ve **Başlat / Durdur** dü
 
 ## EXE'yi indirme
 
-En son sürüm: **v1.1.0** — **GitHub deposunun Releases (Sürümler) bölümü** → `VirusLab.exe`.
+En son sürüm: **v1.2.0** — **GitHub deposunun Releases (Sürümler) bölümü** → `VirusLab.exe`.
 
 - Kurulum gerekmez; `VirusLab.exe` dosyasını çift tıklamak yeterlidir.
 - Windows 10 / 11 (64 bit) üzerinde çalışır.
@@ -48,12 +49,13 @@ En son sürüm: **v1.1.0** — **GitHub deposunun Releases (Sürümler) bölüm�
 
 ## Android (APK)
 
-Android sürümü **android-v1.0.0** etiketiyle yayınlanır:
-[app-debug.apk](https://github.com/MuhammetEmirErikci/Virus-Lab/releases/download/android-v1.0.0/app-debug.apk)
+Android sürümü **android-v1.1.0** etiketiyle yayınlanır:
+[app-debug.apk](https://github.com/MuhammetEmirErikci/Virus-Lab/releases/download/android-v1.1.0/app-debug.apk)
 
 - APK dosyasını indir, telefonda "bilinmeyen uygulamalara izin ver" seçeneğini açıp kur.
 - Android 7.0 ve üzeri.
 - **Sadece simülasyon:** Uygulama gerçek zararlı kod içermez; hiçbir dosyaya, sisteme veya ağa dokunmaz. Ekrandaki efektler görsel animasyondur.
+- Animasyonlu açılış ekranı (neon virüs) ve **Giriş** düğmesi; basınca virüs listesi açılır.
 - Koyu neon arayüz, 18 virüs kartı, tek cümlelik açıklama ve etki satırı; karta dokununca animasyon başlar, **Başlat / Durdur** düğmeleri vardır.
 - Kaynak: `android/` (Kotlin). Arayüz, Windows sürümüyle aynı `ui/` dosyalarından gelir.
 
@@ -81,7 +83,7 @@ pyinstaller --noconfirm --clean --onefile --windowed --name VirusLab --icon asse
 Etiket push'unda (`v*`) veya **Actions → Windows EXE Derle → Run workflow** ile EXE'yi GitHub Release'e ekler.
 
 `.github/workflows/build-apk.yml` dosyası `android/` değişince Android APK'yı derler, artifact olarak yükler
-ve `android-v1.0.0` Release'ine ekler. Bu Release en son sürüm olarak işaretlenmez; en son sürüm Windows v1.1.0 olarak kalır.
+ve `android-v1.1.0` Release'ine ekler. Bu Release en son sürüm olarak işaretlenmez; en son sürüm Windows v1.2.0 olarak kalır.
 
 ## Proje yapısı
 
@@ -89,6 +91,7 @@ ve `android-v1.0.0` Release'ine ekler. Bu Release en son sürüm olarak işaretl
 app.py                        # pywebview penceresi (giriş noktası)
 ui/index.html                 # Arayüz iskeleti
 ui/style.css                  # Koyu neon tema stilleri
+ui/intro.css                  # Animasyonlu açılış ekranı stilleri
 ui/data.js                    # 18 virüs türü, tek cümlelik açıklama ve adım metinleri
 ui/sims.js                    # Çizim yardımcıları, Truva Atı ve Solucan (tamamen görsel)
 ui/sims2.js                   # Fidye, Casus ve Reklam animasyonları
@@ -98,7 +101,7 @@ ui/sims5.js                   # Form Hırsızı, Kripto Madenci, Uzaktan Erişim
 ui/sims6.js                   # USB Yayılmacı
 ui/sims7.js                   # Mantık Bombası ve Kimlik Avı Kiti
 ui/sims8.js                   # Gizli Reklam Yazılımı ve simülasyon kayıtları
-ui/app.js                     # Kartlar, ekran geçişleri, zamanlama, Başlat/Durdur
+ui/app.js                     # Açılış ekranı, kartlar, ekran geçişleri, zamanlama, Başlat/Durdur
 assets/icon.ico               # Uygulama simgesi
 requirements.txt              # Python bağımlılıkları
 android/                      # Android (Kotlin) uygulaması; arayüz ui/ klasöründen gelir
