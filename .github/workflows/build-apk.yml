@@ -6,6 +6,7 @@ on:
     paths:
       - "android/**"
       - ".github/workflows/build-apk.yml"
+      - "ui/**"
   workflow_dispatch:
 
 permissions:
@@ -54,12 +55,12 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
 
-      - name: Release'e ekle (android-v1.0.0)
+      - name: Release'e ekle (android-v1.1.0)
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: android-v1.0.0
+          tag_name: android-v1.1.0
           target_commitish: ${{ github.sha }}
-          name: Virüs Lab Android v1.0.0
+          name: Virüs Lab Android v1.1.0
           make_latest: "false"
           body: |
             ## Virüs Lab — Android (APK)
@@ -67,6 +68,7 @@ jobs:
             Zararsız virüs simülasyonu. Sadece görsel animasyon; gerçek zararlı kod yoktur.
 
             - `app-debug.apk` dosyasını indir.
+            - Uygulama animasyonlu açılış ekranıyla başlar; **Giriş** düğmesine basınca 18 virüsün listesi açılır.
             - Telefonda "bilinmeyen uygulamalara izin ver" seçeneğini açıp kur.
             - Android 7.0 ve üzeri.
             - Bu uygulama hiçbir dosyaya, sisteme veya ağa dokunmaz.
